@@ -6,7 +6,7 @@ It's running in production right now, with a real salon and real customers.
 
 > **This repo is a case study, not the source code.** The platform is closed-source, so this page explains the architecture, my role in it, and the problems I solved — plus a few real code excerpts from code I wrote. Full commit history and a code walkthrough available on request.
 
-Built with one partner over about 4 months. **I led the core API, the tenant web app, and the admin app.** My partner, [Udana Methmal](https://github.com/methmal59), led the AI conversation service — his companion case study covers that side: [methmal59/slotly-booking-platform](https://github.com/methmal59/slotly-booking-platform).
+Built with one partner over about 4 months. **I led the core API, the tenant web app, and the admin app — roughly 74–98% of the commits in each ([verified below](#my-role)).** My partner, [Udana Methmal](https://github.com/methmal59), led the AI conversation service — his companion case study covers that side: [methmal59/slotly-booking-platform](https://github.com/methmal59/slotly-booking-platform).
 
 ---
 
@@ -106,12 +106,19 @@ All from real usage, all fixed in code I own, all shipped with regression tests:
 
 ## My role
 
-The split, backed by commit history (available on request):
+The split, verified against the commit history of all four private repos (code walkthrough available on request; deploy-bot commits excluded):
 
-- **Core API — led it.** The multi-tenant foundation (schema-per-business, pooled tenant connections, encrypted credentials, the cross-schema migration tool), both auth systems, the booking/reschedule engine and its business rules, storefront and dashboard endpoints, and reminder/notification scheduling. Roughly 70% of the repo's commits are mine.
+| Service | My commits | Share |
+|---|---|---|
+| Core API | 197 of 267 | ~74% |
+| Tenant web app | 203 of 254 | ~80% |
+| Admin app | 46 of 47 | ~98% |
+| AI service | 45 of 163 | ~28% |
+
+- **Core API — led it.** The multi-tenant foundation (schema-per-business, pooled tenant connections, encrypted credentials, the cross-schema migration tool), both auth systems, the booking/reschedule engine and its business rules, storefront and dashboard endpoints, and reminder/notification scheduling.
 - **Tenant web app — built it.** The public storefront (5 visual templates, online booking) and the staff dashboard (bookings, services, branches, staff, leave, settings), in Next.js.
-- **Admin app — built it.** Platform-side onboarding and management of the businesses.
-- **AI service — contributed.** Features and fixes in the conversation service (~40 commits). The conversation architecture, Sinhala NLU, and eval suite are [my partner's work](https://github.com/methmal59/slotly-booking-platform).
+- **Admin app — built it.** Platform-side onboarding and management of the businesses — all but one of the repo's commits.
+- **AI service — contributed (45 commits).** The WhatsApp interactive UX layer (tappable service/branch/staff lists, clickable day-and-time pickers, the two-step time picker), deterministic reply-language detection so the bot always answers in the customer's language, anti-abuse and pricing guards in the booking flow, and the service's CI/CD deploy pipeline. The conversation architecture, Sinhala NLU, and eval suite are [my partner's work](https://github.com/methmal59/slotly-booking-platform).
 
 ## Code excerpts
 
